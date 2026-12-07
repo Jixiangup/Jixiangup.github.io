@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
+import Site from '../../../layouts/Site.astro';
+import { getPosts, groupByTag, tagId } from '../../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const allPosts = await getPosts();
+  return groupByTag(allPosts).map(([tag, posts]) => ({
+    params: { tag: tagId(tag) },
+    props: { tag, posts, allPosts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, posts, allPosts } = Astro.props;
+---
+
+<Site title={`标签：${tag}`} section="blog">
+  <BlogIndex allPosts={allPosts} posts={posts} activeTag={tag} />
+</Site>

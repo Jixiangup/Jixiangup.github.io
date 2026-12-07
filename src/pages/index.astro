@@ -1,0 +1,44 @@
+---
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Site from '../layouts/Site.astro';
+import { links, profile, projects } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Site section="home">
+  <section>
+    <p class="mb-5 font-mono text-xs text-offgray-500">{profile.location} · {profile.role}</p>
+    <h1 class="font-serif text-4xl leading-tight text-balance text-offgray-950 sm:text-5xl dark:text-offgray-50">
+      你好，我是<span class="text-accent dark:text-blue-300">{profile.name}</span>。
+    </h1>
+    <p class="mt-5 max-w-xl leading-relaxed text-pretty text-offgray-700 dark:text-offgray-400">{profile.intro}</p>
+    <ul class="mt-7 flex flex-wrap gap-2" role="list">
+      {links.map(({ label, href, icon }) => (
+        <li>
+          <a
+            href={href}
+            class="inline-flex h-8 items-center gap-1.5 rounded-sm border border-offgray-100 bg-white/60 px-3 text-sm text-offgray-800 transition-colors hover:border-blue-300 hover:text-accent dark:border-offgray-900 dark:bg-white/2 dark:text-offgray-200 dark:hover:border-blue-300/30 dark:hover:text-blue-300"
+          >{icon && <span class="shrink-0" set:html={icon} />}<span>{label}</span>{!icon && <span class="ml-1.5 text-offgray-400">↗</span>}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-20" aria-labelledby="projects">
+    <SectionTitle id="projects" href="/projects/" linkLabel="全部项目">项目</SectionTitle>
+    <ul class="grid gap-3 sm:grid-cols-2" role="list">
+      {projects.filter((project) => project.featured).map((project) => (
+        <li><ProjectCard project={project} /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-20" aria-labelledby="writing">
+    <SectionTitle id="writing" href="/blog/" linkLabel="全部文章">最近写的</SectionTitle>
+    <PostList posts={posts.slice(0, 5)} />
+  </section>
+</Site>

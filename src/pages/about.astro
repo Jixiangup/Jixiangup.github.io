@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import { links, profile } from '../data/site';
+---
+
+<Site title="关于" section="about">
+  <div class="mx-auto max-w-2x">
+    <h1 class="font-serif text-4xl text-offgray-950 dark:text-offgray-50">关于</h1>
+    <div class="prose prose-offgray mt-8 max-w-none dark:prose-invert prose-a:text-accent prose-a:underline-offset-4 dark:prose-a:text-blue-300">
+      <p>你好，我是{profile.name}，现在在{profile.location.split(' · ').at(-1)}。{profile.intro}</p>
+      <p>这个站点是我的个人主页，放项目和文章。也可以在这些地方找到我：</p>
+      <ul>
+        {links.map(({ label, href, icon }) => (
+          <li><a href={href} class="inline-flex items-center gap-1.5">{icon && <span class="shrink-0" set:html={icon} />}{label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Site>

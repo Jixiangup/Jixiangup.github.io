@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { id, href, linkLabel } = Astro.props;
+---
+
+<div class="mb-4 flex items-baseline justify-between gap-4">
+  <h2 id={id} class="font-mono text-xs tracking-wider text-offgray-500 uppercase">
+    <slot />
+  </h2>
+  {href && (
+    <a href={href} class="font-mono text-xs text-accent transition-opacity hover:opacity-70 dark:text-blue-300">{linkLabel} →</a>
+  )}
+</div>

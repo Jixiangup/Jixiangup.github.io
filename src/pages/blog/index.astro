@@ -1,0 +1,11 @@
+---
+import BlogIndex from '../../components/BlogIndex.astro';
+import Site from '../../layouts/Site.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Site title="博客" section="blog">
+  <BlogIndex allPosts={posts} posts={posts} />
+</Site>

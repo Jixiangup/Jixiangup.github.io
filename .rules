@@ -1,0 +1,78 @@
+# 智能体行为准则
+
+这是本仓库唯一的项目级智能体规则源。`AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 和 `.github/copilot-instructions.md` 通过相对符号链接引用本文件；编辑器入口只负责加载。保留这些符号链接，通用规则只在这里维护。
+
+---
+
+## 项目概况
+
+个人站点（Astro + Tailwind CSS + Bun），中文技术随笔与自建服务运维笔记。内容是长期积累的知识库，不是一次性草稿。
+
+## 目录
+
+- `src/content/posts/`：文章本体，Markdown，一篇一个文件。
+- `src/pages/`：路由（首页、about、blog 列表、`blog/[...id]`、标签页）。
+- `src/components/`、`src/layouts/`、`src/styles/`：视图层。
+- `src/data/site.ts`：个人简介、社交链接、项目列表。
+- `src/lib/posts.ts`：排序、URL、标签 id 等工具函数。
+
+## 写文章
+
+1. 文件名用**短横线分隔的英文**，它就是 URL：`src/content/posts/wireguard-ipv6.md` → `/blog/wireguard-ipv6/`。
+2. frontmatter 四个必填字段，缺了构建会挂：
+
+```markdown
+---
+title: 文章标题
+description: 一句话介绍，会用在列表和 meta 描述。
+date: 2026-12-07
+tags: [家庭网络, WireGuard]
+draft: false
+---
+```
+
+3. 日期一律写 `YYYY-MM-DD`，列表按日期倒序。
+4. `draft: true` 的文章不进构建产物（`src/lib/posts.ts` 已过滤），适合「写了一半先提交」。
+5. 正文内的站内链接要带尾斜杠：`[上一篇](/blog/wireguard-ipv6/)`（`trailingSlash: 'always'`）。
+
+## 标签约定
+
+标签就是本站的**知识库分类**，宁缺毋滥：
+
+- **系列标签放第一位**：家庭网络、Rust、Web3 这类长期主题，用来把同一套东西串起来。点开 `https://jixiangup.github.io/blog/tags/家庭网络/` 就是那个主题的索引页。
+- **技术标签**：具体到工具或协议，如 `WireGuard`、`IPv6`、`Traefik`、`ddns-go`、`Docker`、`NAS`。
+- **类型标签**：`排障` 这类，用来区分「怎么装」和「装坏了怎么救」。
+- 单篇 2–4 个标签。新增标签前先看 `/blog/` 左侧筛选栏，别造近义词（`Wireguard` / `wireGuard` / `WG` 并存是最讨厌的）。
+- 大小写固定：`WireGuard`、`Traefik`、`Jellyfin` 按官方写法。
+- 带标点的标签会被转义成 base64 形式的 id（见 `tagId()`），不建议使用。
+
+## 脱敏（硬规矩）
+
+仓库是 **public**，文章上线即公开。写运维/自建服务内容时：
+
+- 域名用 `example.com`，IPv6 用文档保留段 `2001:db8::/32`，内网段用 `10.x`/`192.168.x` 示例值；**不要**写真实公网 IP、真实 WireGuard 端点域名。
+- 永远不写：密码、私钥（WireGuard/TLS）、预共享密钥、AccessKey、API Token、Cookie、隧道二维码、完整的 `.env`。
+- 内网拓扑、端口、容器名可以保留——这些是文章价值的来源，且不构成凭据。
+- 拿不准的设备型号、ISP 信息、他人姓名，模糊成「光猫」「AP」这类通用说法。
+
+## 命令
+
+```sh
+bun install
+bun run dev        # 本地预览
+bun run check      # 类型检查，提交前跑
+bun run build      # 静态构建
+bun run preview    # 预览构建产物
+```
+
+## 提交
+
+- 一次提交围绕一件事：加文章、改版式、修链接分开提。
+- 推送到 `main` 会触发 `.github/workflows/deploy.yml`（GitHub Pages）。**推之前本地跑过 `bun run check && bun run build`。**
+- 提交信息用中文短句，说明「改了什么」而不是「改了哪些文件」。
+
+## 别动的东西
+
+- `.github/workflows/`：部署链路，改之前想清楚 GitHub Pages 的 Source 设置。
+- `astro.config.mjs` 的 `site` 和 `trailingSlash`：一改全站链接都变。
+- `node_modules/`、`dist/`、`.astro/` 不进 git。

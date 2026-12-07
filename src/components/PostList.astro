@@ -1,0 +1,35 @@
+---
+import { dateDisplay, dateLabel, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length ? (
+    <ul class="-mx-2 flex flex-col" role="list">
+      {posts.map(({ id, data }) => (
+        <li class="group/item">
+          <a
+            href={postUrl(id)}
+            class="group flex flex-col gap-1 rounded-sm border border-transparent px-2 py-2.5 transition-[background-color,border-color,box-shadow] hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-[5px_5px_0_#365ba10f] sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:hover:border-blue-300/20 dark:hover:bg-blue-700/5"
+          >
+            <span class="text-[0.9375rem] text-offgray-950 underline decoration-accent/20 underline-offset-4 group-hover:decoration-accent/80 dark:text-offgray-100 dark:decoration-blue-300/20 dark:group-hover:decoration-blue-300/80">
+              {data.title}
+            </span>
+            <span class="flex shrink-0 items-center gap-2 font-mono text-[0.6875rem] text-offgray-500">
+              {data.tags[0] && <span>{data.tags[0]}</span>}
+              {data.tags[0] && <span class="opacity-40">|</span>}
+              <time datetime={dateLabel(data.date)}>{dateDisplay(data.date)}</time>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="text-sm text-offgray-500">还没有文章。</p>
+  )
+}
