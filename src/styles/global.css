@@ -27,6 +27,8 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
+  /* 吸顶导航的高度，锚点定位和吸顶元素都按它让位 */
+  :root { --header-h: 4rem; }
   body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   ::selection { background: color-mix(in oklab, var(--color-accent) 18%, transparent); }
   :where(a, button):focus-visible {
@@ -34,7 +36,10 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
-  #main:focus { outline: none; }
+  #main {
+    outline: none;
+    scroll-margin-top: var(--header-h);
+  }
 }
 
 /* 文章正文配色，对应 @tailwindcss/typography 的颜色变量。
@@ -147,9 +152,9 @@
   border-left-color: var(--color-blue-300);
 }
 
-/* 从目录跳过去时，标题不要贴着视口顶端 */
+/* 从目录跳过去时，标题不要被吸顶导航挡住 */
 .prose :where(h2, h3) {
-  scroll-margin-top: 1.75rem;
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {

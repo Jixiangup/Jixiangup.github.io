@@ -56,7 +56,7 @@ const hasToc = toc.length > 1;
 
     {hasToc && (
       <aside class="absolute top-0 bottom-0 left-full hidden w-56 pl-10 xl:block">
-        <div class="sticky top-8">
+        <div class="sticky top-[calc(var(--header-h)+2rem)]">
           <p class="mb-3 font-mono text-[0.6875rem] tracking-[0.12em] text-offgray-500">目录</p>
           <TableOfContents headings={toc} />
         </div>
