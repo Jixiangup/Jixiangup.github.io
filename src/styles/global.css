@@ -91,3 +91,63 @@
   color: #ff7369;
 }
 
+/* 文章目录：宽屏吸附在正文右侧，窄屏收进标题区的折叠块 */
+.toc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.toc ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.toc a {
+  display: block;
+  padding: 0.1rem 0 0.1rem 0.7rem;
+  border-left: 1px solid var(--color-offgray-100);
+  color: var(--color-offgray-600);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc a:hover {
+  color: var(--color-accent);
+  border-left-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+.toc a[aria-current] {
+  color: var(--color-accent);
+  border-left-color: var(--color-accent);
+}
+
+.toc .toc-sub a {
+  padding-left: 1.4rem;
+  font-size: 0.75rem;
+}
+
+[data-theme="dark"] .toc a {
+  border-left-color: var(--color-offgray-900);
+  color: var(--color-offgray-400);
+}
+
+[data-theme="dark"] .toc a:hover {
+  color: var(--color-blue-300);
+  border-left-color: color-mix(in oklab, var(--color-blue-300) 45%, transparent);
+}
+
+[data-theme="dark"] .toc a[aria-current] {
+  color: var(--color-blue-300);
+  border-left-color: var(--color-blue-300);
+}
+
+/* 从目录跳过去时，标题不要贴着视口顶端 */
+.prose :where(h2, h3) {
+  scroll-margin-top: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
