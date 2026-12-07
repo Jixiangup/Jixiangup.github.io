@@ -72,11 +72,22 @@
   --tw-prose-invert-pre-bg: rgb(255 255 255 / 0.03);
   --tw-prose-invert-th-borders: var(--color-offgray-800);
   --tw-prose-invert-td-borders: var(--color-offgray-900);
-
-  :where(code):not(:where(pre *)) {
-    padding: 0.15em 0.35em;
-    border-radius: 3px;
-    background: color-mix(in oklab, var(--color-offgray-100) 45%, transparent);
-    font-size: 0.86em;
-  }
 }
+
+/* 行内代码：Notion 风格——暖灰底、红字、小圆角，不带边框 */
+:where(code):not(:where(pre *)) {
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  background: rgba(135, 131, 120, 0.15);
+  color: #eb5757;
+  font-size: 0.85em;
+  font-weight: 400;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-theme="dark"] :where(code):not(:where(pre *)) {
+  background: rgba(135, 131, 120, 0.2);
+  color: #ff7369;
+}
+
