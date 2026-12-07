@@ -2,7 +2,7 @@
 title: 绿灯却连不上？WireGuard / ddns-go 按现象查的排障清单
 description: 十二条真实踩过的坑：协议不注册、开关绿但没握手、区域限死 IPv6、对等点没加载、DNAT 后转发被拒、改了 Compose 没重建……按现象对号入座。
 date: 2026-12-06
-tags: [家庭网络, 排障, WireGuard, ddns-go]
+tags: [排障, 组网, DDNS]
 draft: false
 ---
 

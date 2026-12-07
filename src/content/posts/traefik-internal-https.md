@@ -2,7 +2,7 @@
 title: 一台 Traefik 管住内网 HTTPS：通配证书 + 容器零配置接入
 description: Traefik 跑在软路由上做内网网关：阿里云 DNS-01 签通配证书，LAN 与 WireGuard 双白名单，新容器只加两条标签就拿到 HTTPS 域名，全程不对外开放 80/443。
 date: 2026-12-07
-tags: [家庭网络, Traefik, HTTPS, Docker]
+tags: [反向代理]
 draft: false
 ---
 

@@ -2,7 +2,7 @@
 title: 家庭 NAS 装机清单：i3-12100 + 12TB CMR，先一块盘起步
 description: 一台同时当软路由和媒体库的 x86 主机：硬件怎么挑、盘位怎么留、核显转码与 4K 并发该怎么验收。
 date: 2026-12-02
-tags: [家庭网络, NAS, 硬件]
+tags: [NAS, 硬件]
 draft: false
 ---
 

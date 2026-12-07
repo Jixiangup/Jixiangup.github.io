@@ -10,11 +10,22 @@
 
 ## 目录
 
-- `src/content/posts/`：文章本体，Markdown，一篇一个文件。
-- `src/pages/`：路由（首页、about、blog 列表、`blog/[...id]`、标签页）。
-- `src/components/`、`src/layouts/`、`src/styles/`：视图层。
-- `src/data/site.ts`：个人简介、社交链接、项目列表。
-- `src/lib/posts.ts`：排序、URL、标签 id 等工具函数。
+```text
+.
+├── src/
+│   ├── content/posts/        # 文章本体，Markdown，一篇一个文件
+│   ├── pages/                # 路由：首页、about、blog 列表、blog/[...id]、标签页
+│   ├── components/           # 视图层：组件
+│   ├── layouts/              # 视图层：布局
+│   ├── styles/               # 视图层：全局样式
+│   ├── data/site.ts          # 个人简介、社交链接、项目列表
+│   └── lib/posts.ts          # 排序、URL、标签 id 等工具函数
+├── public/                   # 静态资源，构建时原样发布（favicon、logo 等）
+├── assets/                   # 原始素材（品牌 logo 源文件），不参与构建
+├── .github/workflows/        # 部署链路（GitHub Pages）
+├── astro.config.mjs          # site、trailingSlash 等站点配置
+└── .rules                    # 本文件：唯一规则源，AGENTS.md 等软链接指向这里
+```
 
 ## 写文章
 
@@ -26,7 +37,7 @@
 title: 文章标题
 description: 一句话介绍，会用在列表和 meta 描述。
 date: 2026-12-07
-tags: [家庭网络, WireGuard]
+tags: [组网, IPv6]
 draft: false
 ---
 ```
@@ -37,23 +48,42 @@ draft: false
 
 ## 标签约定
 
-标签就是本站的**知识库分类**，宁缺毋滥：
+标签是**检索线索**，不是栏目：下次要找「内网服务怎么上 HTTPS」，脑子里蹦出来的应该是 `反向代理`，不是 `家庭网络`。
 
-- **系列标签放第一位**：家庭网络、Rust、Web3 这类长期主题，用来把同一套东西串起来。点开 `https://jixiangup.github.io/blog/tags/家庭网络/` 就是那个主题的索引页。
-- **技术标签**：具体到工具或协议，如 `WireGuard`、`IPv6`、`Traefik`、`ddns-go`、`Docker`、`NAS`。
-- **类型标签**：`排障` 这类，用来区分「怎么装」和「装坏了怎么救」。
-- 单篇 2–4 个标签。新增标签前先看 `/blog/` 左侧筛选栏，别造近义词（`Wireguard` / `wireGuard` / `WG` 并存是最讨厌的）。
-- 大小写固定：`WireGuard`、`Traefik`、`Jellyfin` 按官方写法。
-- 带标点的标签会被转义成 base64 形式的 id（见 `tagId()`），不建议使用。
+- **按问题域打标签**：`组网`（隧道、VPN、异地访问）、`反向代理`（网关、路由、证书）、`DDNS`、`IPv6`、`NAS`、`硬件`、`排障`。换了工具标签不动：Traefik 换 Nginx 还是 `反向代理`。
+- **不建工具标签**：`Traefik`、`WireGuard`、`OpenWrt`、`Docker`、`阿里云`、`ddns-go`、`Jellyfin` 这类品牌或软件名不进 tags。工具名写在标题、description 和正文里。
+- **不建栏目标签**：`家庭网络`、`自建服务`、`软件运维` 这种能盖住大半文章的上级分类不进 tags。它们和「全部文章」筛出来的东西差不多，还会挤掉列表里真正有信息的标签（列表只显示 `tags[0]`）。等某个分类真的只占少数、需要分层时再加。
+- **类型标签**：`排障`，用来区分「怎么装」和「装坏了怎么救」。
+- 单篇 1–4 个，有几个真主题就写几个，不凑数。最能把这篇讲清楚的那个放第一位（列表只显示第一个）。
+- 英文缩写按通用写法大写：`IPv6`、`DDNS`、`NAS`。
+- 标签里不带空格和标点（带标点的会被 `tagId()` 转成 base64 id），要 `反向代理`，不要 `反向代理 / 网关`。
 
-## 脱敏（硬规矩）
+对照着看：
 
-仓库是 **public**，文章上线即公开。写运维/自建服务内容时：
+| 文章讲什么 | 合适的 tags | 不合适的 tags |
+| --- | --- | --- |
+| Traefik 在内网签通配证书、做 HTTPS 网关 | `反向代理` | `家庭网络, Traefik, HTTPS` |
+| WireGuard 走 IPv6 把家里服务收进隧道 | `组网, IPv6` | `家庭网络, WireGuard, OpenWrt` |
 
-- 域名用 `example.com`，IPv6 用文档保留段 `2001:db8::/32`，内网段用 `10.x`/`192.168.x` 示例值；**不要**写真实公网 IP、真实 WireGuard 端点域名。
-- 永远不写：密码、私钥（WireGuard/TLS）、预共享密钥、AccessKey、API Token、Cookie、隧道二维码、完整的 `.env`。
-- 内网拓扑、端口、容器名可以保留——这些是文章价值的来源，且不构成凭据。
-- 拿不准的设备型号、ISP 信息、他人姓名，模糊成「光猫」「AP」这类通用说法。
+## 脱敏（按风险分级，不搞一刀切）
+
+仓库是 **public**，文章会被搜索引擎收录。风险取决于「写什么」，不是「博客本身」：
+
+### 红线：永远不写
+
+- 密码、私钥（WireGuard/TLS）、预共享密钥、AccessKey、API Token、Cookie、完整 `.env`、隧道二维码（二维码里就带着密钥）。
+- 这类内容一旦进 git 历史，删文件也删不干净。
+
+### 部署类文章：公网 IP 用文档保留段
+
+- IPv4 用 `203.0.113.x`（TEST-NET-3），IPv6 用 `2001:db8::/32`。**不要**写真实家庭公网 IP，也不要让「真实 IP + 端口」成对出现——组合起来就是攻击面。
+- 本站域名 `liujixiang.me`、`www.liujixiang.me` 可以放心写，它本来就是公开 DNS，和 GitHub Pages 绑定，不构成隐私。
+- WireGuard 端点：域名可以写，端口建议写成示例值（如 `51820` 之外的占位）。
+
+### 可以放心保留
+
+- 内网拓扑、端口、容器名、服务名（`10.x`/`192.168.x` 内网地址本身不可路由，写真实值危害不大，但建议用示例值保持文章通用）。
+- 设备泛称：光猫、AP、NAS。拿不准的 ISP 套餐、他人姓名才需要模糊。
 
 ## 命令
 

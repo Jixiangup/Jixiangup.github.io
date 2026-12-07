@@ -2,7 +2,7 @@
 title: WireGuard + IPv6：公网只留一个 UDP 端口，把家里的服务收进隧道
 description: 在 ImmortalWrt 上用 IPv6 UDP 入口建 WireGuard、隧道内走 IPv4：确认原生 IPv6、创建接口、按区域放行、手机真实握手验证，附五个真实踩过的坑。
 date: 2026-12-04
-tags: [家庭网络, WireGuard, IPv6, OpenWrt]
+tags: [组网, IPv6]
 draft: false
 ---
 

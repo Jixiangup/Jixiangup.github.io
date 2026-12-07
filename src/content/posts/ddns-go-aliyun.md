@@ -2,7 +2,7 @@
 title: ddns-go + 阿里云：让家宽 IPv6 自动变成你的域名
 description: 桥接网络里的 ddns-go 看不到 pppoe-wan。用宿主机脚本把 WAN IPv6 写进数据卷、容器读文件更新阿里云 AAAA，附完整脚本、两条必须的防火墙规则和 AAAA 校验。
 date: 2026-12-05
-tags: [家庭网络, ddns-go, 阿里云, Docker]
+tags: [DDNS, IPv6]
 draft: false
 ---
 
