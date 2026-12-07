@@ -61,11 +61,11 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: 'forge',
-    description: '工作中常用功能的聚合，包括 API 日志管理、请求状态等。',
-    tags: ['Java'],
-    href: 'https://github.com/Jixiangup/forge',
-    category: '库',
+    name: 'guyu',
+    description: '全自动点播引擎。给一个剧名，搜索、校验、转存、下载到 Jellyfin 入库一路走完，业务逻辑全在 WASM 插件里。',
+    tags: ['Rust', 'WASM'],
+    href: 'https://github.com/Jixiangup/guyu',
+    category: '应用',
     featured: true,
   },
   {
